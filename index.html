@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADIDAS SNEAKER STORE — Independent Sneaker & Streetwear Boutique</title>
+  <meta name="description" content="ADIDAS SNEAKER STORE — Mustaqil krossovkalar va sport oyoq kiyimlari do'koni. Ultraboost, Samba OG, Gazelle, Campus 00s, Predator va boshqa kolleksiyalar." />
+
+  <!-- Google Fonts: Archivo Black, Oswald & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & ATHLETIC THEME SYSTEM (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F4F4F4;
+      --bg-card: #FFFFFF;
+      --bg-surface: #ECEFF1;
+      --text-primary: #000000;
+      --text-secondary: #525252;
+      --text-muted: #767677;
+      --border-color: #E5E5E5;
+      --border-strong: #000000;
+      --accent-volt: #CCFF00;
+      --accent-sale: #E32B2B;
+      --accent-success: #008A3E;
+      --btn-bg: #000000;
+      --btn-text: #FFFFFF;
+      --nav-glass: rgba(255, 255, 255, 0.92);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06);
+      --shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.14);
+
+      --font-display: 'Archivo Black', sans-serif;
+      --font-condensed: 'Oswald', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0A0A0A;
+      --bg-secondary: #141414;
+      --bg-card: #161616;
+      --bg-surface: #202020;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B0B0B0;
+      --text-muted: #808080;
+      --border-color: #2A2A2A;
+      --border-strong: #FFFFFF;
+      --btn-bg: #FFFFFF;
+      --btn-text: #000000;
+      --nav-glass: rgba(10, 10, 10, 0.92);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.75);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       3. ATHLETIC LOADING CURTAIN ANIMATION
+       ========================================================================== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+    }
+    #loader.hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-stripes {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 54px;
+      margin-bottom: 18px;
+    }
+    .loader-stripes span {
+      width: 12px;
+      background: #FFFFFF;
+      transform: skewX(-24deg);
+      animation: stripePulse 0.9s ease-in-out infinite alternate;
+    }
+    .loader-stripes span:nth-child(1) { height: 22px; animation-delay: 0s; }
+    .loader-stripes span:nth-child(2) { height: 38px; animation-delay: 0.15s; background: var(--accent-volt); }
+    .loader-stripes span:nth-child(3) { height: 54px; animation-delay: 0.3s; }
+    @keyframes stripePulse {
+      from { opacity: 0.35; transform: skewX(-24deg) scaleY(0.85); }
+      to { opacity: 1; transform: skewX(-24deg) scaleY(1); }
+    }
+    .loader-text {
+      font-family: var(--font-display);
+      color: #FFFFFF;
+      letter-spacing: 0.18em;
+      font-size: 1.1rem;
+    }
+
+    /* ==========================================================================
+       4. TOP ANNOUNCEMENT BAR & STICKY HEADER
+       ========================================================================== */
+    .promo-strip {
+      background: #000000;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      text-align: center;
+      border-bottom: 1px solid #222;
+    }
+    .promo-strip span {
+      color: var(--accent-volt);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    /* Independent 3-Stripe Geometric Emblem */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .three-stripes-emblem {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 28px;
+      padding-right: 4px;
+    }
+    .three-stripes-emblem i {
+      display: block;
+      width: 6px;
+      background: var(--text-primary);
+      transform: skewX(-25deg);
+    }
+    .three-stripes-emblem i:nth-child(1) { height: 12px; }
+    .three-stripes-emblem i:nth-child(2) { height: 20px; }
+    .three-stripes-emblem i:nth-child(3) { height: 28px; }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-main {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+    .brand-sub {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Center Menu */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+    .nav-menu a {
+      font-family: var(--font-condensed);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 26px 0;
+      position: relative;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+    }
+    .nav-menu a:hover, .nav-menu a.active {
+      border-bottom-color: var(--text-primary);
+    }
+    .nav-menu a.sale-link {
+      color: var(--accent-sale);
+    }
+
+    /* Right Icons */
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: 1.05rem;
+    }
+    .tool-btn:hover {
+      background: var(--bg-secondary);
+    }
+    .tool-badge {
+      position: absolute;
+      top: 3px;
+      right: 2px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--accent-volt);
+      color: #000000;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tool-badge.bump {
+      animation: badgeBump 0.35s ease;
+    }
+    @keyframes badgeBump {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.38); }
+    }
+
+    .lang-pill {
+      display: flex;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .lang-pill button {
+      padding: 5px 8px;
+    }
+    .lang-pill button.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .mobile-burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    /* Expandable Search Bar */
+    .nav-search-bar {
+      max-height: 0;
+      overflow: hidden;
+      background: var(--bg-secondary);
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .nav-search-bar.open {
+      max-height: 84px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-color);
+    }
+    .search-field-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      padding: 8px 16px;
+      max-width: 680px;
+      margin: 0 auto;
+      gap: 10px;
+    }
+    .search-field-wrap input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       5. HIGH-IMPACT HERO SECTION (PARALLAX + ANIMATED REVEAL)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      background: #000000;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-parallax-bg {
+      position: absolute;
+      inset: -8%;
+      background-image: url('https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.42) contrast(1.12);
+      will-change: transform;
+      transition: transform 0.15s ease-out;
+    }
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.62) 55%, rgba(0, 0, 0, 0.25) 100%);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+      padding: 64px 0;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent-volt);
+      color: #000000;
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      padding: 5px 14px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: heroSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes heroSlideUp {
+      from { opacity: 0; transform: translateY(35px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-subtext {
+      font-size: clamp(1.05rem, 1.6vw, 1.28rem);
+      color: #E0E0E0;
+      max-width: 540px;
+      margin-bottom: 34px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Signature Offset Athletic Buttons */
+    .btn-athletic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      position: relative;
+      box-shadow: 5px 5px 0px var(--accent-volt);
+    }
+    .btn-athletic:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px var(--accent-volt);
+    }
+
+    .btn-athletic-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 30px;
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .btn-athletic-outline:hover {
+      background: #FFFFFF;
+      color: #000000;
+    }
+
+    .btn-primary-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .btn-primary-solid:hover {
+      opacity: 0.88;
+    }
+
+    /* Hero Floating Sneaker Card */
+    .hero-sneaker-box {
+      position: relative;
+      animation: imageReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes imageReveal {
+      from { opacity: 0; clip-path: inset(0 100% 0 0); }
+      to { opacity: 1; clip-path: inset(0 0 0 0); }
+    }
+    .hero-sneaker-box img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .hero-spec-tag {
+      position: absolute;
+      bottom: 20px;
+      left: -18px;
+      background: #000000;
+      border: 2px solid var(--accent-volt);
+      padding: 12px 18px;
+      color: #FFFFFF;
+    }
+    .hero-spec-tag strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--accent-volt);
+    }
+
+    /* ==========================================================================
+       6. SECTION UTILITIES & SCROLL REVEAL
+       ========================================================================== */
+    .section {
+      padding: 84px 0;
+    }
+    .section-grey {
+      background: var(--bg-secondary);
+    }
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.4vw, 2.8rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       7. CATEGORIES 6-CARD VISUAL GRID
+       ========================================================================== */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .cat-card {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #111111;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+    }
+    .cat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75);
+      transition: transform 0.6s ease, filter 0.4s ease;
+    }
+    .cat-card:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.55);
+    }
+    .cat-card-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 65%);
+      color: #FFFFFF;
+    }
+    .cat-card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .cat-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-volt);
+    }
+
+    /* ==========================================================================
+       8. TRENDING NOW HORIZONTAL CAROUSEL
+       ========================================================================== */
+    .carousel-controls {
+      display: flex;
+      gap: 10px;
+    }
+    .carousel-arrow {
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .carousel-arrow:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+    .trending-track {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+    }
+    .trending-track::-webkit-scrollbar {
+      display: none;
+    }
+    .trending-track .sneaker-card {
+      min-width: 295px;
+      max-width: 295px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       9. FILTER & SEARCH CONTROL PANEL + SNEAKER CATALOG GRID
+       ========================================================================== */
+    .filter-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+    .filter-row-main {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .input-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: 0 14px;
+      height: 46px;
+      gap: 10px;
+    }
+    .input-box input, .select-box {
+      width: 100%;
+      height: 46px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input-box input {
+      border: none;
+      padding: 0;
+      height: 100%;
+    }
+
+    .filter-row-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-pill {
+      padding: 7px 14px;
+      border: 1px solid var(--border-color);
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+    }
+    .filter-pill.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    /* Size Filter Chips */
+    .size-chip-btn {
+      width: 38px;
+      height: 34px;
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .size-chip-btn.active {
+      background: var(--accent-volt);
+      color: #000000;
+      border-color: #000000;
+    }
+
+    /* Range & Sale Toggle */
+    .range-sale-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+    .price-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .price-slider-wrap input[type="range"] {
+      accent-color: #000000;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .price-slider-wrap input[type="range"] {
+      accent-color: var(--accent-volt);
+    }
+
+    .sale-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--accent-sale);
+    }
+    .sale-toggle-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-sale);
+    }
+
+    /* Sneaker Cards Grid */
+    .sneakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .sneaker-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+    }
+    .sneaker-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .sneaker-img-wrap {
+      position: relative;
+      height: 270px;
+      background: var(--bg-surface);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .sneaker-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .sneaker-card:hover .sneaker-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+    .badge-tag {
+      padding: 4px 10px;
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .tag-new {
+      background: var(--accent-volt);
+      color: #000000;
+    }
+    .tag-sale {
+      background: var(--accent-sale);
+      color: #FFFFFF;
+    }
+    .tag-gender {
+      background: rgba(0, 0, 0, 0.8);
+      color: #FFFFFF;
+    }
+
+    .fav-heart-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      z-index: 2;
+    }
+    .fav-heart-btn:hover, .fav-heart-btn.active {
+      color: var(--accent-sale);
+      border-color: var(--accent-sale);
+    }
+
+    .price-pill-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 12px;
+      background: var(--bg-card);
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border-top: 2px solid var(--border-strong);
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      transition: transform 0.25s ease;
+    }
+    .sneaker-card:hover .price-pill-overlay {
+      transform: translateY(-4px);
+    }
+    .price-pill-overlay .old-uzs {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .sneaker-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .sneaker-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .sneaker-name {
+      font-family: var(--font-condensed);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .sneaker-name:hover {
+      text-decoration: underline;
+    }
+
+    .sneaker-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .color-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .btn-card-add {
+      padding: 11px 14px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-card-add:hover {
+      background: var(--accent-volt);
+      color: #000000;
+    }
+    .btn-card-view {
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+    }
+    .btn-card-view:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    /* ==========================================================================
+       10. EXCLUSIVE COLLECTION EDITORIAL ("STEP INTO GREATNESS.")
+       ========================================================================== */
+    .exclusive-banner {
+      background: #000000;
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--border-strong);
+    }
+    .exclusive-content {
+      padding: 64px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .exclusive-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      line-height: 1;
+      text-transform: uppercase;
+      margin: 14px 0 20px;
+    }
+    .exclusive-media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #111;
+    }
+    .exclusive-media-grid img {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       11. DRAWERS (CART & WISHLIST), MODALS & MOBILE MENU
+       ========================================================================== */
+    .overlay-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .overlay-bg.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 430px;
+      max-width: 94vw;
+      height: 100vh;
+      background: var(--bg-card);
+      border-left: 2px solid var(--border-strong);
+      z-index: 2100;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .side-drawer.left-drawer {
+      right: auto;
+      left: 0;
+      border-left: none;
+      border-right: 2px solid var(--border-strong);
+      transform: translateX(-100%);
+    }
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-top {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-top h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      text-transform: uppercase;
+    }
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+    .drawer-bottom {
+      padding: 20px 24px;
+      border-top: 2px solid var(--border-strong);
+      background: var(--bg-secondary);
+    }
+
+    .cart-row {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .cart-row img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      background: var(--bg-surface);
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      margin-top: 8px;
+    }
+    .qty-stepper button {
+      width: 28px;
+      height: 28px;
+      font-weight: 800;
+    }
+    .qty-stepper span {
+      padding: 0 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Center Modal */
+    .center-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      width: 920px;
+      max-width: 94vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      z-index: 2200;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .center-modal.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .modal-x {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .modal-x:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 32px;
+    }
+    .detail-hero-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      background: var(--bg-surface);
+      margin-bottom: 12px;
+    }
+    .detail-thumb-row {
+      display: flex;
+      gap: 10px;
+    }
+    .detail-thumb-row img {
+      width: 74px;
+      height: 74px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .detail-thumb-row img.active {
+      border-color: var(--border-strong);
+    }
+
+    .detail-sizes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+    .d-size-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .d-size-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       12. TOASTS, FLOATING TELEGRAM & BACK-TO-TOP
+       ========================================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: #000000;
+      color: #FFFFFF;
+      border-left: 5px solid var(--accent-volt);
+      padding: 13px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      animation: toastSlide 0.3s ease;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .floating-stack {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1500;
+    }
+    .float-circle {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    .float-telegram {
+      background: #229ED9;
+      color: #FFFFFF;
+    }
+    .float-up {
+      background: var(--accent-volt);
+      color: #000000;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .float-up.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ==========================================================================
+       13. FOOTER
+       ========================================================================== */
+    .footer {
+      background: #000000;
+      color: #FFFFFF;
+      padding: 72px 0 32px;
+      border-top: 2px solid #222;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 36px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid #262626;
+    }
+    .footer h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #B0B0B0;
+    }
+    .footer-list a:hover {
+      color: var(--accent-volt);
+    }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #808080;
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .nav-menu {
+        display: none;
+      }
+      .mobile-burger {
+        display: flex;
+      }
+      .hero-grid, .exclusive-banner {
+        grid-template-columns: 1fr;
+      }
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-row-main {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .categories-grid, .filter-row-main, .detail-layout, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-sneaker-box img {
+        height: 310px;
+      }
+      .exclusive-content {
+        padding: 36px 24px;
+      }
+      .brand-main {
+        font-size: 0.88rem;
+      }
+      .tool-btn {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       LOADING CURTAIN
+       ======================================================================== -->
+  <div id="loader">
+    <div class="loader-stripes">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="loader-text">ADIDAS SNEAKER STORE</div>
+  </div>
+
+  <!-- ========================================================================
+       TOP ANNOUNCEMENT STRIP
+       ======================================================================== -->
+  <div class="promo-strip">
+    <span data-i18n="strip_tag">BEPUL YETKAZIB BERISH</span> — <span style="color:#FFF; font-weight:500;" data-i18n="strip_msg">1 500 000 UZS dan yuqori buyurtmalarga O‘zbekiston bo‘ylab tezkor kuryer xizmati</span>
+  </div>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVBAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <!-- Left: Independent 3-Stripe Geometric Emblem -->
+      <a href="#home" class="brand">
+        <div class="three-stripes-emblem" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-main">ADIDAS SNEAKER STORE</span>
+          <span class="brand-sub">Independent Sneaker Boutique</span>
+        </div>
+      </a>
+
+      <!-- Center: Main Navigation -->
+      <ul class="nav-menu">
+        <li><a href="#home" class="active" data-i18n="nav_home">Home</a></li>
+        <li><a href="#catalog" onclick="quickFilterGender('Men')" data-i18n="nav_men">Men</a></li>
+        <li><a href="#catalog" onclick="quickFilterGender('Women')" data-i18n="nav_women">Women</a></li>
+        <li><a href="#catalog" onclick="quickFilterGender('Kids')" data-i18n="nav_kids">Kids</a></li>
+        <li><a href="#catalog" onclick="quickFilterCategory('Originals')">Originals</a></li>
+        <li><a href="#catalog" onclick="quickFilterCategory('Running Shoes')">Running</a></li>
+        <li><a href="#trending" data-i18n="nav_new">New Arrivals</a></li>
+        <li><a href="#catalog" onclick="quickFilterSale()" class="sale-link" data-i18n="nav_sale">Sale</a></li>
+      </ul>
+
+      <!-- Right: Utility Tools -->
+      <div class="nav-tools">
+        <div class="lang-pill">
+          <button id="btn-lang-uz" class="active" onclick="setLanguage('uz')">UZ</button>
+          <button id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <button class="tool-btn" onclick="toggleSearchPanel()" title="Search" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button class="tool-btn" onclick="toggleTheme()" title="Dark / Light Mode" aria-label="Theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+
+        <button class="tool-btn" onclick="openDrawer('wishlist-drawer')" title="Favorites" aria-label="Favorites">
+          <i class="fa-regular fa-heart"></i>
+          <span class="tool-badge" id="fav-badge">0</span>
+        </button>
+
+        <button class="tool-btn" onclick="openDrawer('cart-drawer')" title="Shopping Bag" aria-label="Shopping Bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="tool-badge" id="cart-badge">0</span>
+        </button>
+
+        <button class="tool-btn" onclick="openModal('profile-modal')" title="Profile" aria-label="Profile">
+          <i class="fa-regular fa-user"></i>
+        </button>
+
+        <button class="mobile-burger" onclick="openDrawer('mobile-drawer')" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="nav-search-bar" id="nav-search-bar">
+      <div class="container">
+        <div class="search-field-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="top-search-input" placeholder="Ultraboost, Samba OG, Gazelle, Predator..." />
+          <button onclick="toggleSearchPanel()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero" id="home">
+    <div class="hero-parallax-bg" id="hero-parallax"></div>
+    <div class="hero-gradient"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag" data-i18n="hero_tag">NEW SEASON DROP 2026</span>
+        <h1 class="hero-headline">IMPOSSIBLE IS NOTHING.</h1>
+        <p class="hero-subtext" data-i18n="hero_sub">Har bir qadamda yangi imkoniyat. Har bir harakatda yangi natija.</p>
+
+        <div class="hero-btns">
+          <a href="#catalog" class="btn-athletic">
+            <span data-i18n="hero_shop">SHOP NOW</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#exclusive" class="btn-athletic-outline">
+            <span data-i18n="hero_explore">EXPLORE COLLECTION</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-sneaker-box">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" alt="Performance Running Sneaker" />
+        <div class="hero-spec-tag">
+          <strong>ADIZERO & ULTRABOOST SERIES</strong>
+          <span style="font-size: 0.78rem; color: #CCC;">Lightstrike Pro & Boost Cushioning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CATEGORIES 6-CARD SHOWCASE
+       ======================================================================== -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <span class="section-kicker" data-i18n="cat_kicker">SPORT VA STREETWEAR</span>
+          <h2 class="section-heading" data-i18n="cat_heading">Kategoriyalar Bo‘yicha Tanlang</h2>
+        </div>
+        <a href="#catalog" onclick="resetFilters()" class="btn-primary-solid" data-i18n="view_all">Barcha modellar</a>
+      </div>
+
+      <div class="categories-grid reveal">
+        <div class="cat-card" onclick="quickFilterCategory('Running Shoes'); document.getElementById('catalog').scrollIntoView();">
+          <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=80" alt="Running Shoes" />
+          <div class="cat-card-overlay">
+            <h3 class="cat-card-title">Running Shoes</h3>
+            <span class="cat-card-cta"><span data-i18n="shop_cat">Kolleksiyani ko‘rish</span> <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="cat-card" onclick="quickFilterCategory('Football Boots'); document.getElementById('catalog').scrollIntoView();">
+          <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=900&q=80" alt="Football Boots" />
+          <div class="cat-card-overlay">
+            <h3 class="cat-card-title">Football Boots</h3>
+            <span class="cat-card-cta"><span data-i18n="shop_cat">Kolleksiyani ko‘rish</span> <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="cat-card" onclick="quickFilterCategory('Basketball Shoes'); document.getElementById('catalog').scrollIntoView();">
+          <img src="https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=900&q=80" alt="Basketball Shoes" />
+          <div class="cat-card-overlay">
+            <h3 class="cat-card-title">Basketball Shoes</h3>
+            <span class="cat-card-cta"><span data-i18n="shop_cat">Kolleksiyani ko‘rish</span> <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="cat-card" onclick="quickFilterCategory('Lifestyle Sneakers'); document.getElementById('catalog').scrollIntoView();">
+          <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80" alt="Lifestyle Sneakers" />
+          <div class="cat-card-overlay">
+            <h3 class="cat-card-title">Lifestyle Sneakers</h3>
+            <span class="cat-card-cta"><span data-i18n="shop_cat">Kolleksiyani ko‘rish</span> <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="cat-card" onclick="quickFilterCategory('Originals'); document.getElementById('catalog').scrollIntoView();">
+          <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80" alt="Originals" />
+          <div class="cat-card-overlay">
+            <h3 class="cat-card-title">Originals</h3>
+            <span class="cat-card-cta"><span data-i18n="shop_cat">Kolleksiyani ko‘rish</span> <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="cat-card" onclick="quickFilterCategory('Training Shoes'); document.getElementById('catalog').scrollIntoView();">
+          <img src="https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=900&q=80" alt="Training Shoes" />
+          <div class="cat-card-overlay">
+            <h3 class="cat-card-title">Training Shoes</h3>
+            <span class="cat-card-cta"><span data-i18n="shop_cat">Kolleksiyani ko‘rish</span> <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TRENDING NOW CAROUSEL
+       ======================================================================== -->
+  <section class="section section-grey" id="trending">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <span class="section-kicker">HOT DROPS & ICONS</span>
+          <h2 class="section-heading">TRENDING NOW</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-arrow" onclick="scrollTrending(-1)" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
+          <button class="carousel-arrow" onclick="scrollTrending(1)" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <div class="trending-track reveal" id="trending-track"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN SNEAKER CATALOG WITH LIVE FILTERS & SEARCH (18 UNIQUE MODELS)
+       ======================================================================== -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <span class="section-kicker" data-i18n="store_kicker">18 TA EKSKLYUZIV MODEL</span>
+          <h2 class="section-heading" data-i18n="store_heading">Sneaker Katalogi</h2>
+        </div>
+        <div style="font-weight: 700; font-size: 0.9rem;" id="catalog-counter">18 ta mahsulot</div>
+      </div>
+
+      <!-- Filter & Search Control Box -->
+      <div class="filter-panel reveal">
+        <div class="filter-row-main">
+          <div class="input-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="catalog-search-input" placeholder="Model nomi bo‘yicha qidirish..." />
+          </div>
+
+          <select id="category-select" class="select-box" aria-label="Category Filter">
+            <option value="all">Barcha kategoriyalar</option>
+            <option value="Running Shoes">Running Shoes</option>
+            <option value="Football Boots">Football Boots</option>
+            <option value="Basketball Shoes">Basketball Shoes</option>
+            <option value="Lifestyle Sneakers">Lifestyle Sneakers</option>
+            <option value="Originals">Originals</option>
+            <option value="Training Shoes">Training Shoes</option>
+          </select>
+
+          <select id="sort-select" class="select-box" aria-label="Sort">
+            <option value="featured">Saralash: Tavsiya etilgan</option>
+            <option value="price-asc">Eng arzon narxdan</option>
+            <option value="price-desc">Eng qimmat narxdan</option>
+            <option value="newest">Yangi kelganlar (New)</option>
+          </select>
+
+          <button class="btn-primary-solid" onclick="resetFilters()" style="height: 46px;">
+            <i class="fa-solid fa-rotate-left"></i> <span data-i18n="reset_btn">Filtrlarni tozalash</span>
+          </button>
+        </div>
+
+        <div class="filter-row-secondary">
+          <!-- Gender Filter -->
+          <div class="pill-group" id="gender-pills">
+            <button class="filter-pill active" data-gender="all" data-i18n="g_all">Barchasi</button>
+            <button class="filter-pill" data-gender="Men" data-i18n="g_men">Erkaklar (Men)</button>
+            <button class="filter-pill" data-gender="Women" data-i18n="g_women">Ayollar (Women)</button>
+            <button class="filter-pill" data-gender="Kids" data-i18n="g_kids">Bolalar (Kids)</button>
+          </div>
+
+          <!-- Size Filter -->
+          <div class="pill-group" id="size-pills">
+            <span style="font-size: 0.8rem; font-weight: 700; margin-right: 4px;">EU:</span>
+            <button class="size-chip-btn" data-size="37">37</button>
+            <button class="size-chip-btn" data-size="38">38</button>
+            <button class="size-chip-btn" data-size="39">39</button>
+            <button class="size-chip-btn" data-size="40">40</button>
+            <button class="size-chip-btn" data-size="41">41</button>
+            <button class="size-chip-btn" data-size="42">42</button>
+            <button class="size-chip-btn" data-size="43">43</button>
+            <button class="size-chip-btn" data-size="44">44</button>
+          </div>
+
+          <!-- Max Price & Sale Only -->
+          <div class="range-sale-group">
+            <div class="price-slider-wrap">
+              <span>Max:</span>
+              <input type="range" id="price-range" min="900000" max="3200000" step="100000" value="3200000" />
+              <span id="price-range-label">3 200 000 UZS</span>
+            </div>
+
+            <label class="sale-toggle-label">
+              <input type="checkbox" id="sale-only-checkbox" />
+              <span data-i18n="sale_only">Chegirmadagi mahsulotlar</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sneakers Grid -->
+      <div class="sneakers-grid" id="sneakers-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       EXCLUSIVE COLLECTION EDITORIAL ("STEP INTO GREATNESS.")
+       ======================================================================== -->
+  <section class="section section-grey" id="exclusive">
+    <div class="container">
+      <div class="exclusive-banner reveal">
+        <div class="exclusive-content">
+          <span style="color: var(--accent-volt); font-family: var(--font-condensed); font-weight: 700; letter-spacing: 0.16em;">ATHLETIC PERFORMANCE & STREET CULTURE</span>
+          <h2 class="exclusive-title">STEP INTO GREATNESS.</h2>
+          <p style="color: #CCCCCC; margin-bottom: 28px; font-size: 1.02rem;" data-i18n="excl_desc">
+            Marafon trassalaridan tortib shahar ko‘chalarigacha — eng so‘nggi amortizatsiya texnologiyalari va afsonaviy siluetlar bir joyda.
+          </p>
+          <div>
+            <a href="#catalog" onclick="quickFilterCategory('Originals')" class="btn-athletic">
+              <span data-i18n="excl_btn">ORIGINALS KOLLEKSIYASI</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+        <div class="exclusive-media-grid">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80" alt="Sprinter Running Track" />
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Streetwear Fashion Look" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 16px;">
+            <div class="three-stripes-emblem"><i style="background:#FFF"></i><i style="background:#FFF"></i><i style="background:#FFF"></i></div>
+            <div class="brand-titles">
+              <span class="brand-main" style="color:#FFF;">ADIDAS SNEAKER STORE</span>
+              <span class="brand-sub">Independent Sneaker Boutique</span>
+            </div>
+          </div>
+          <p style="font-size: 0.86rem; color: #9E9E9E; margin-bottom: 14px;" data-i18n="footer_desc">
+            Original sport oyoq kiyimlari va streetwear krossovkalari do‘koni. Toshkent bo‘ylab tezkor yetkazib berish va sifat kafolati.
+          </p>
+          <p style="font-size: 0.75rem; color: #707070; border: 1px solid #262626; padding: 8px 10px;">
+            * Mustaqil sneaker do‘koni — rasmiy brend vakili yoki sho‘basi emas. Barcha savdo belgilari tegishli egalariga tegishli.
+          </p>
+        </div>
+
+        <div>
+          <h4 data-i18n="f_cats">Kategoriyalar</h4>
+          <ul class="footer-list">
+            <li><a href="#catalog" onclick="quickFilterCategory('Running Shoes')">Running Shoes</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Football Boots')">Football Boots</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Basketball Shoes')">Basketball Shoes</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Lifestyle Sneakers')">Lifestyle Sneakers</a></li>
+            <li><a href="#catalog" onclick="quickFilterCategory('Originals')">Originals</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="f_help">Mijozlarga Yordam</h4>
+          <ul class="footer-list">
+            <li><a href="#policy-modal" onclick="event.preventDefault(); openPolicyModal('delivery')" data-i18n="f_delivery">Yetkazib berish shartlari</a></li>
+            <li><a href="#policy-modal" onclick="event.preventDefault(); openPolicyModal('returns')" data-i18n="f_returns">Qaytarish va almashtirish</a></li>
+            <li><a href="#policy-modal" onclick="event.preventDefault(); openPolicyModal('sizing')" data-i18n="f_sizing">O‘lchamlar jadvali (EU / CM)</a></li>
+            <li><a href="#catalog" onclick="quickFilterSale()" data-i18n="nav_sale">Chegirmalar (Sale)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="f_contact">Aloqa va Ijtimoiy Tarmoqlar</h4>
+          <ul class="footer-list">
+            <li><i class="fa-solid fa-location-dot" style="color: var(--accent-volt); margin-right: 8px;"></i> Toshkent sh., Chilonzor tumani, Bunyodkor 42</li>
+            <li><i class="fa-solid fa-phone" style="color: var(--accent-volt); margin-right: 8px;"></i> +998 (90) 777-33-22</li>
+            <li><a href="https://t.me/adidassneakerstore_uz" target="_blank"><i class="fa-brands fa-telegram" style="color: #229ED9; margin-right: 8px;"></i> Telegram: @adidassneakerstore_uz</a></li>
+            <li><a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram" style="color: #E1306C; margin-right: 8px;"></i> Instagram: @adidassneaker.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ADIDAS SNEAKER STORE (Independent Retailer). Barcha huquqlar himoyalangan.</span>
+        <span>UZS Currency • Fast Delivery Across Uzbekistan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       OVERLAY & SLIDE-OVER DRAWERS (CART, WISHLIST, MOBILE NAV)
+       ======================================================================== -->
+  <div class="overlay-bg" id="overlay-bg" onclick="closeAll()"></div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="side-drawer" id="cart-drawer">
+    <div class="drawer-top">
+      <h3><i class="fa-solid fa-bag-shopping"></i> <span data-i18n="cart_title">Shopping Bag</span></h3>
+      <button onclick="closeAll()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="padding: 10px 24px; background: var(--bg-secondary); font-size: 0.78rem; font-weight: 600;" id="free-ship-bar">
+      1 500 000 UZS dan oshsa — BEPUL yetkazib berish!
+    </div>
+    <div class="drawer-content" id="cart-body"></div>
+    <div class="drawer-bottom">
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; margin-bottom: 14px;">
+        <span data-i18n="total_lbl">Jami summa:</span>
+        <span id="cart-total-uzs">0 UZS</span>
+      </div>
+      <button class="btn-primary-solid" style="width: 100%;" onclick="openCheckout()" data-i18n="checkout_btn">Buyurtma berish</button>
+    </div>
+  </aside>
+
+  <!-- Favorites / Wishlist Drawer -->
+  <aside class="side-drawer" id="wishlist-drawer">
+    <div class="drawer-top">
+      <h3><i class="fa-regular fa-heart"></i> <span data-i18n="fav_title">Favorites</span></h3>
+      <button onclick="closeAll()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-content" id="wishlist-body"></div>
+  </aside>
+
+  <!-- Mobile Hamburger Drawer -->
+  <aside class="side-drawer left-drawer" id="mobile-drawer">
+    <div class="drawer-top">
+      <span class="brand-main">MENU</span>
+      <button onclick="closeAll()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-content">
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; font-family: var(--font-condensed); font-size: 1.2rem; font-weight: 700; text-transform: uppercase;">
+        <li><a href="#home" onclick="closeAll()">Home</a></li>
+        <li><a href="#catalog" onclick="quickFilterGender('Men'); closeAll();">Men</a></li>
+        <li><a href="#catalog" onclick="quickFilterGender('Women'); closeAll();">Women</a></li>
+        <li><a href="#catalog" onclick="quickFilterGender('Kids'); closeAll();">Kids</a></li>
+        <li><a href="#catalog" onclick="quickFilterCategory('Originals'); closeAll();">Originals</a></li>
+        <li><a href="#catalog" onclick="quickFilterCategory('Running Shoes'); closeAll();">Running</a></li>
+        <li><a href="#trending" onclick="closeAll()">New Arrivals</a></li>
+        <li><a href="#catalog" onclick="quickFilterSale(); closeAll();" style="color: var(--accent-sale);">Sale</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MODALS (PRODUCT DETAIL, CHECKOUT, POLICY, PROFILE)
+       ======================================================================== -->
+  <div class="center-modal" id="detail-modal">
+    <button class="modal-x" onclick="closeAll()"><i class="fa-solid fa-xmark"></i></button>
+    <div id="detail-modal-body"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="center-modal" id="checkout-modal" style="max-width: 680px;">
+    <button class="modal-x" onclick="closeAll()"><i class="fa-solid fa-xmark"></i></button>
+    <div style="padding: 32px;">
+      <span class="section-kicker">FAST & SECURE ORDER</span>
+      <h2 class="section-heading" style="font-size: 1.75rem; margin-bottom: 18px;" data-i18n="checkout_btn">Buyurtma Berish</h2>
+
+      <div id="checkout-form-area">
+        <div style="background: var(--bg-secondary); padding: 14px; margin-bottom: 18px; border: 1px solid var(--border-color);" id="checkout-summary-box"></div>
+
+        <form id="order-form">
+          <div class="form-field">
+            <label>Ism va Familiya *</label>
+            <input type="text" id="ord-name" required placeholder="Masalan: Jasur Toshmatov" />
+          </div>
+          <div class="form-field">
+            <label>Telefon raqami *</label>
+            <input type="tel" id="ord-phone" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-field">
+            <label>Yetkazib berish manzili *</label>
+            <textarea id="ord-address" rows="2" required placeholder="Shahar, tuman, ko‘cha va uy raqami"></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <button type="submit" class="btn-primary-solid" style="width: 100%;">Buyurtmani tasdiqlash</button>
+            <button type="button" onclick="orderViaTelegram()" class="btn-primary-solid" style="width: 100%; background: #229ED9; color: #FFF;">
+              <i class="fa-brands fa-telegram"></i> Telegram orqali buyurtma
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkout-done-area" style="display: none; text-align: center; padding: 24px 0;">
+        <i class="fa-solid fa-circle-check" style="font-size: 3rem; color: var(--accent-success); margin-bottom: 14px;"></i>
+        <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 8px;">BUYURTMA QABUL QILINDI!</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;" id="checkout-done-msg"></p>
+        <button class="btn-primary-solid" onclick="closeAll()">Do‘konga qaytish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Policy Modal -->
+  <div class="center-modal" id="policy-modal" style="max-width: 600px;">
+    <button class="modal-x" onclick="closeAll()"><i class="fa-solid fa-xmark"></i></button>
+    <div style="padding: 32px;" id="policy-modal-body"></div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="center-modal" id="profile-modal" style="max-width: 440px;">
+    <button class="modal-x" onclick="closeAll()"><i class="fa-solid fa-xmark"></i></button>
+    <div style="padding: 32px;">
+      <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 8px;">ADICLUB MEMBER ACCESS</h3>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px;">Buyurtmalar tarixi va maxsus promo-kodlar uchun profilingizga kiring.</p>
+      <form onsubmit="event.preventDefault(); showToast('Profilga muvaffaqiyatli kirdingiz!'); closeAll();">
+        <div class="form-field">
+          <label>Telefon raqam</label>
+          <input type="tel" required placeholder="+998 90 000 00 00" />
+        </div>
+        <button type="submit" class="btn-primary-solid" style="width: 100%;">Kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOASTS & FLOATING BUTTONS
+       ======================================================================== -->
+  <div class="toast-box" id="toast-box"></div>
+
+  <div class="floating-stack">
+    <a href="https://t.me/adidassneakerstore_uz" target="_blank" class="float-circle float-telegram" title="Telegram orqali bog‘lanish">
+      <i class="fa-brands fa-telegram"></i>
+    </a>
+    <button class="float-circle float-up" id="back-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — COMPLETE STOREFRONT ENGINE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. 18 DISTINCT SNEAKER PRODUCTS (18 COMPLETELY UNIQUE IMAGE URLS)
+       ======================================================================== */
+    const FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='500' viewBox='0 0 600 500'%3E%3Crect width='600' height='500' fill='%23161616'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23CCFF00' font-family='sans-serif' font-weight='bold' font-size='24'%3EADIDAS SNEAKER STORE%3C/text%3E%3C/svg%3E";
+
+    const SNEAKERS = [
+      {
+        id: 1,
+        name: "Adidas Ultraboost Light",
+        category: "Running Shoes",
+        gender: "Men",
+        price: 2290000,
+        oldPrice: 2650000,
+        isNew: true,
+        trending: true,
+        colorName: "Solar Red / Core Black",
+        colorHex: "#E32B2B",
+        sizes: [40, 41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        desc: "Eng yengil Boost amortizatsiyasi bilan jihozlangan yugurish krossovkasi. Har bir qadamda maksimal energiya qaytishi va PRIMEKNIT+ ustki qismi."
+      },
+      {
+        id: 2,
+        name: "Adidas Superstar Classic",
+        category: "Originals",
+        gender: "Women",
+        price: 1450000,
+        oldPrice: null,
+        isNew: false,
+        trending: true,
+        colorName: "Cloud White / Core Black",
+        colorHex: "#FFFFFF",
+        sizes: [37, 38, 39, 40, 41],
+        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        desc: "Afsonaviy rezina tumshuqli (shell-toe) 1970-yillar basketbol klassikasi. Kundalik streetwear uslubining ajralmas ramzi."
+      },
+      {
+        id: 3,
+        name: "Adidas Samba OG",
+        category: "Originals",
+        gender: "Men",
+        price: 1690000,
+        oldPrice: null,
+        isNew: true,
+        trending: true,
+        colorName: "White / Collegiate Green",
+        colorHex: "#1E5631",
+        sizes: [39, 40, 41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
+        desc: "Tabiiy zamsh detallar, yumshoq charm va klassik gum-sole taglikka ega afsonaviy Samba OG modeli."
+      },
+      {
+        id: 4,
+        name: "Adidas Gazelle Indoor",
+        category: "Originals",
+        gender: "Women",
+        price: 1590000,
+        oldPrice: 1850000,
+        isNew: false,
+        trending: true,
+        colorName: "Bluebird / Gum",
+        colorHex: "#1D4ED8",
+        sizes: [37, 38, 39, 40, 41],
+        image: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80",
+        desc: "Yarim shaffof kauchuk taglik va premium zamsh korpusga ega retro Gazelle Indoor versiyasi."
+      },
+      {
+        id: 5,
+        name: "Adidas Campus 00s",
+        category: "Lifestyle Sneakers",
+        gender: "Men",
+        price: 1650000,
+        oldPrice: null,
+        isNew: true,
+        trending: true,
+        colorName: "Core Black / White",
+        colorHex: "#111111",
+        sizes: [39, 40, 41, 42, 43],
+        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+        desc: "2000-yillar skeyt madaniyatidan ilhomlangan keng bog‘ichli va qalin tilli zamonaviy Campus 00s silueti."
+      },
+      {
+        id: 6,
+        name: "Adidas Forum Low",
+        category: "Lifestyle Sneakers",
+        gender: "Men",
+        price: 1520000,
+        oldPrice: 1790000,
+        isNew: false,
+        trending: false,
+        colorName: "White / Royal Blue",
+        colorHex: "#2563EB",
+        sizes: [40, 41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=800&q=80",
+        desc: "1984-yilgi basketbol merosi va olinadigan to‘piq tasmasi bilan ajralib turuvchi Forum Low krossovkasi."
+      },
+      {
+        id: 7,
+        name: "Adidas NMD_R1",
+        category: "Lifestyle Sneakers",
+        gender: "Men",
+        price: 1780000,
+        oldPrice: 2100000,
+        isNew: false,
+        trending: true,
+        colorName: "Carbon Grey / Volt",
+        colorHex: "#4B5563",
+        sizes: [40, 41, 42, 43],
+        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80",
+        desc: "Shahar dinamikasi uchun yaratilgan NMD_R1: paypoqsimon elastik to‘r va EVA blokli Boost taglik."
+      },
+      {
+        id: 8,
+        name: "Adidas Predator Elite FG",
+        category: "Football Boots",
+        gender: "Men",
+        price: 2890000,
+        oldPrice: null,
+        isNew: true,
+        trending: true,
+        colorName: "Lucid Blue / Solar Red",
+        colorHex: "#DC2626",
+        sizes: [40, 41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=800&q=80",
+        desc: "Tabiiy maysada aniq zarba va to‘p nazorati uchun Strikeskin rezina elementli professional butsalar."
+      },
+      {
+        id: 9,
+        name: "Adidas Adizero Adios Pro 3",
+        category: "Running Shoes",
+        gender: "Men",
+        price: 3150000,
+        oldPrice: 3490000,
+        isNew: true,
+        trending: true,
+        colorName: "Pulse Mint / Black",
+        colorHex: "#CCFF00",
+        sizes: [40, 41, 42, 43],
+        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80",
+        desc: "Marafon rekordlari uchun yaratilgan ENERGYRODS 2.0 karbon tayoqchali va ikki qatlamli Lightstrike Pro poyga poyabzali."
+      },
+      {
+        id: 10,
+        name: "Adidas Response CL",
+        category: "Running Shoes",
+        gender: "Women",
+        price: 1390000,
+        oldPrice: 1620000,
+        isNew: false,
+        trending: false,
+        colorName: "Silver Metallic / Cream",
+        colorHex: "#D1D5DB",
+        sizes: [37, 38, 39, 40],
+        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80",
+        desc: "2000-yillar yugurish estetikasidan ilhomlangan dad-shoe silueti va kun bo‘yi qulay EVA amortizatsiyasi."
+      },
+      {
+        id: 11,
+        name: "Adidas Stan Smith",
+        category: "Originals",
+        gender: "Women",
+        price: 1350000,
+        oldPrice: null,
+        isNew: false,
+        trending: false,
+        colorName: "Cloud White / Fairway Green",
+        colorHex: "#16A34A",
+        sizes: [37, 38, 39, 40, 41, 42],
+        image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80",
+        desc: "Minimalizm timsoli: perforatsiyalangan 3 chiziq va qayta ishlangan Primegreen yuqori qism."
+      },
+      {
+        id: 12,
+        name: "Adidas Handball Spezial",
+        category: "Originals",
+        gender: "Men",
+        price: 1620000,
+        oldPrice: null,
+        isNew: true,
+        trending: false,
+        colorName: "Light Blue / Gum",
+        colorHex: "#38BDF8",
+        sizes: [39, 40, 41, 42, 43],
+        image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80",
+        desc: "1979-yilgi gandbol klassikasi: baxmaldek yumshoq nubuk-zamsh va vintage oltin harfli logotip."
+      },
+      {
+        id: 13,
+        name: "Adidas Dame 8 EXTPLY",
+        category: "Basketball Shoes",
+        gender: "Men",
+        price: 1980000,
+        oldPrice: 2290000,
+        isNew: false,
+        trending: false,
+        colorName: "Core Black / Gold",
+        colorHex: "#D97706",
+        sizes: [41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=800&q=80",
+        desc: "Parketda keskin burilishlar va sakrashlar uchun Bounce Pro taglikli basketbol krossovkasi."
+      },
+      {
+        id: 14,
+        name: "Adidas Harden Vol. 8",
+        category: "Basketball Shoes",
+        gender: "Men",
+        price: 2450000,
+        oldPrice: null,
+        isNew: true,
+        trending: false,
+        colorName: "Flamingo Pink / Black",
+        colorHex: "#EC4899",
+        sizes: [41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80",
+        desc: "Futuristik EVA karkas va to‘liq uzunlikdagi JET BOOST texnologiyasiga ega yuqori darajadagi basketbol modeli."
+      },
+      {
+        id: 15,
+        name: "Adidas Dropset 2 Trainer",
+        category: "Training Shoes",
+        gender: "Men",
+        price: 1740000,
+        oldPrice: 1990000,
+        isNew: false,
+        trending: false,
+        colorName: "Charcoal / Volt",
+        colorHex: "#374151",
+        sizes: [40, 41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80",
+        desc: "Og‘ir atletika va krossfit mashg‘ulotlari uchun 6 mm drop va ikki zichlikdagi barqaror taglik."
+      },
+      {
+        id: 16,
+        name: "Adidas Amplimove Trainer",
+        category: "Training Shoes",
+        gender: "Women",
+        price: 1250000,
+        oldPrice: null,
+        isNew: false,
+        trending: false,
+        colorName: "Chalk White / Coral",
+        colorHex: "#FB7185",
+        sizes: [37, 38, 39, 40],
+        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?auto=format&fit=crop&w=800&q=80",
+        desc: "Fitnes zalidagi ko‘p yo‘nalishli harakatlar uchun nafas oluvchi to‘rli va yon tayanchli krossovka."
+      },
+      {
+        id: 17,
+        name: "Adidas Duramo SL Kids",
+        category: "Running Shoes",
+        gender: "Kids",
+        price: 950000,
+        oldPrice: 1150000,
+        isNew: false,
+        trending: false,
+        colorName: "Bright Blue / White",
+        colorHex: "#0284C7",
+        sizes: [37, 38, 39],
+        image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=800&q=80",
+        desc: "Bolalar va o‘smirlar uchun juda yengil LIGHTMOTION amortizatsiyali yugurish va maktab krossovkasi."
+      },
+      {
+        id: 18,
+        name: "Adidas Grand Court Kids",
+        category: "Lifestyle Sneakers",
+        gender: "Kids",
+        price: 920000,
+        oldPrice: null,
+        isNew: true,
+        trending: false,
+        colorName: "White / Black Stripes",
+        colorHex: "#E5E7EB",
+        sizes: [37, 38, 39],
+        image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=80",
+        desc: "Cloudfoam Comfort ichki patagi va mustahkam eko-charm ustki qismga ega bolalar krossovkasi."
+      }
+    ];
+
+    /* ========================================================================
+       2. BILINGUAL DICTIONARY (UZ / EN)
+       ======================================================================== */
+    const I18N = {
+      uz: {
+        strip_tag: "BEPUL YETKAZIB BERISH",
+        strip_msg: "1 500 000 UZS dan yuqori buyurtmalarga O‘zbekiston bo‘ylab tezkor kuryer xizmati",
+        nav_home: "Home",
+        nav_men: "Men",
+        nav_women: "Women",
+        nav_kids: "Kids",
+        nav_new: "New Arrivals",
+        nav_sale: "Sale",
+        hero_tag: "YANGI MAVSUM KOLLEKSIYASI 2026",
+        hero_sub: "Har bir qadamda yangi imkoniyat. Har bir harakatda yangi natija.",
+        hero_shop: "SHOP NOW",
+        hero_explore: "EXPLORE COLLECTION",
+        cat_kicker: "SPORT VA STREETWEAR",
+        cat_heading: "Kategoriyalar Bo‘yicha Tanlang",
+        view_all: "Barcha modellar",
+        shop_cat: "Kolleksiyani ko‘rish",
+        store_kicker: "18 TA EKSKLYUZIV MODEL",
+        store_heading: "Sneaker Katalogi",
+        reset_btn: "Filtrlarni tozalash",
+        g_all: "Barchasi",
+        g_men: "Erkaklar (Men)",
+        g_women: "Ayollar (Women)",
+        g_kids: "Bolalar (Kids)",
+        sale_only: "Chegirmadagi mahsulotlar",
+        excl_desc: "Marafon trassalaridan tortib shahar ko‘chalarigacha — eng so‘nggi amortizatsiya texnologiyalari va afsonaviy siluetlar bir joyda.",
+        excl_btn: "ORIGINALS KOLLEKSIYASI",
+        footer_desc: "Original sport oyoq kiyimlari va streetwear krossovkalari do‘koni. Toshkent bo‘ylab tezkor yetkazib berish va sifat kafolati.",
+        f_cats: "Kategoriyalar",
+        f_help: "Mijozlarga Yordam",
+        f_delivery: "Yetkazib berish shartlari",
+        f_returns: "Qaytarish va almashtirish",
+        f_sizing: "O‘lchamlar jadvali (EU / CM)",
+        f_contact: "Aloqa va Ijtimoiy Tarmoqlar",
+        cart_title: "Shopping Bag",
+        fav_title: "Favorites",
+        total_lbl: "Jami summa:",
+        checkout_btn: "Buyurtma berish",
+        add_cart: "Add to Cart"
+      },
+      en: {
+        strip_tag: "FREE SHIPPING",
+        strip_msg: "Fast courier delivery across Uzbekistan on orders over 1 500 000 UZS",
+        nav_home: "Home",
+        nav_men: "Men",
+        nav_women: "Women",
+        nav_kids: "Kids",
+        nav_new: "New Arrivals",
+        nav_sale: "Sale",
+        hero_tag: "NEW SEASON DROP 2026",
+        hero_sub: "New possibilities in every step. New results in every movement.",
+        hero_shop: "SHOP NOW",
+        hero_explore: "EXPLORE COLLECTION",
+        cat_kicker: "SPORT & STREETWEAR",
+        cat_heading: "Shop By Category",
+        view_all: "View All Models",
+        shop_cat: "Explore Category",
+        store_kicker: "18 EXCLUSIVE MODELS",
+        store_heading: "Sneaker Catalog",
+        reset_btn: "Reset Filters",
+        g_all: "All",
+        g_men: "Men",
+        g_women: "Women",
+        g_kids: "Kids",
+        sale_only: "On Sale Only",
+        excl_desc: "From marathon tracks to city streets — cutting-edge cushioning technologies and iconic silhouettes united.",
+        excl_btn: "ORIGINALS COLLECTION",
+        footer_desc: "Independent athletic footwear and streetwear sneaker boutique. Fast delivery across Tashkent and Uzbekistan.",
+        f_cats: "Categories",
+        f_help: "Customer Support",
+        f_delivery: "Delivery Information",
+        f_returns: "Returns & Exchanges",
+        f_sizing: "Size Guide (EU / CM)",
+        f_contact: "Contact & Socials",
+        cart_title: "Shopping Bag",
+        fav_title: "Favorites",
+        total_lbl: "Total:",
+        checkout_btn: "Proceed to Checkout",
+        add_cart: "Add to Cart"
+      }
+    };
+
+    /* ========================================================================
+       3. STATE MANAGEMENT & LOCALSTORAGE
+       ======================================================================== */
+    let appState = {
+      lang: localStorage.getItem("ads_lang") || "uz",
+      theme: localStorage.getItem("ads_theme") || "light",
+      cart: JSON.parse(localStorage.getItem("ads_cart")) || [],
+      favorites: JSON.parse(localStorage.getItem("ads_favs")) || [],
+      search: "",
+      gender: "all",
+      category: "all",
+      size: null,
+      maxPrice: 3200000,
+      saleOnly: false,
+      sort: "featured"
+    };
+
+    function persistState() {
+      localStorage.setItem("ads_lang", appState.lang);
+      localStorage.setItem("ads_theme", appState.theme);
+      localStorage.setItem("ads_cart", JSON.stringify(appState.cart));
+      localStorage.setItem("ads_favs", JSON.stringify(appState.favorites));
+    }
+
+    function formatUZS(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " UZS";
+    }
+
+    /* ========================================================================
+       4. RENDERING CARDS, TRENDING CAROUSEL & CATALOG
+       ======================================================================== */
+    function buildSneakerCard(item) {
+      const isFav = appState.favorites.includes(item.id);
+      const discountPct = item.oldPrice ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100) : 0;
+
+      return `
+        <article class="sneaker-card">
+          <div class="sneaker-img-wrap" onclick="openProductModal(${item.id})">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'" />
+            
+            <div class="card-badges">
+              ${item.isNew ? `<span class="badge-tag tag-new">NEW</span>` : ""}
+              ${discountPct > 0 ? `<span class="badge-tag tag-sale">-${discountPct}%</span>` : ""}
+              <span class="badge-tag tag-gender">${item.gender}</span>
+            </div>
+
+            <button class="fav-heart-btn ${isFav ? "active" : ""}" onclick="event.stopPropagation(); toggleFavorite(${item.id})" title="Favorite">
+              <i class="${isFav ? "fa-solid" : "fa-regular"} fa-heart"></i>
+            </button>
+
+            <div class="price-pill-overlay">
+              ${formatUZS(item.price)}
+              ${item.oldPrice ? `<span class="old-uzs">${formatUZS(item.oldPrice)}</span>` : ""}
+            </div>
+          </div>
+
+          <div class="sneaker-info">
+            <div class="sneaker-cat">${item.category}</div>
+            <h3 class="sneaker-name" onclick="openProductModal(${item.id})">${item.name}</h3>
+
+            <div class="sneaker-meta-line">
+              <span><i class="color-dot" style="background:${item.colorHex};"></i>${item.colorName.split("/")[0]}</span>
+              <span>EU: ${item.sizes[0]}–${item.sizes[item.sizes.length - 1]}</span>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-card-add" onclick="addToCart(${item.id})">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>${I18N[appState.lang].add_cart}</span>
+              </button>
+              <button class="btn-card-view" onclick="openProductModal(${item.id})" title="Details">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTrending() {
+      const track = document.getElementById("trending-track");
+      const trendingItems = SNEAKERS.filter(s => s.trending);
+      track.innerHTML = trendingItems.map(buildSneakerCard).join("");
+    }
+
+    function scrollTrending(dir) {
+      const track = document.getElementById("trending-track");
+      track.scrollBy({ left: dir * 320, behavior: "smooth" });
+    }
+
+    function renderCatalog() {
+      let list = [...SNEAKERS];
+
+      if (appState.gender !== "all") {
+        list = list.filter(s => s.gender === appState.gender);
+      }
+      if (appState.category !== "all") {
+        list = list.filter(s => s.category === appState.category);
+      }
+      if (appState.size !== null) {
+        list = list.filter(s => s.sizes.includes(appState.size));
+      }
+      if (appState.saleOnly) {
+        list = list.filter(s => s.oldPrice !== null);
+      }
+      list = list.filter(s => s.price <= appState.maxPrice);
+
+      if (appState.search.trim() !== "") {
+        const q = appState.search.toLowerCase();
+        list = list.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q) ||
+          s.colorName.toLowerCase().includes(q)
+        );
+      }
+
+      if (appState.sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (appState.sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (appState.sort === "newest") list.sort((a, b) => (b.isNew === a.isNew ? 0 : b.isNew ? 1 : -1));
+
+      const grid = document.getElementById("sneakers-grid");
+      document.getElementById("catalog-counter").textContent = appState.lang === "uz"
+        ? `${list.length} ta mahsulot`
+        : `${list.length} products`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 56px 20px; border: 2px dashed var(--border-color);">
+            <h3 style="font-family: var(--font-display); margin-bottom: 10px;">MOS KROSSOVKA TOPILMADI</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 18px;">Filtr parametrlarini o‘zgartirib ko‘ring.</p>
+            <button class="btn-primary-solid" onclick="resetFilters()">Filtrlarni tozalash</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(buildSneakerCard).join("");
+    }
+
+    /* ========================================================================
+       5. FILTER CONTROLS & EVENT BINDINGS
+       ======================================================================== */
+    function quickFilterGender(gender) {
+      appState.gender = gender;
+      document.querySelectorAll("#gender-pills .filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.gender === gender);
+      });
+      renderCatalog();
+    }
+
+    function quickFilterCategory(cat) {
+      appState.category = cat;
+      document.getElementById("category-select").value = cat;
+      renderCatalog();
+    }
+
+    function quickFilterSale() {
+      appState.saleOnly = true;
+      document.getElementById("sale-only-checkbox").checked = true;
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      appState.search = "";
+      appState.gender = "all";
+      appState.category = "all";
+      appState.size = null;
+      appState.maxPrice = 3200000;
+      appState.saleOnly = false;
+      appState.sort = "featured";
+
+      document.getElementById("catalog-search-input").value = "";
+      document.getElementById("top-search-input").value = "";
+      document.getElementById("category-select").value = "all";
+      document.getElementById("sort-select").value = "featured";
+      document.getElementById("price-range").value = 3200000;
+      document.getElementById("price-range-label").textContent = formatUZS(3200000);
+      document.getElementById("sale-only-checkbox").checked = false;
+
+      document.querySelectorAll("#gender-pills .filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.gender === "all");
+      });
+      document.querySelectorAll("#size-pills .size-chip-btn").forEach(btn => btn.classList.remove("active"));
+
+      renderCatalog();
+    }
+
+    document.getElementById("catalog-search-input").addEventListener("input", e => {
+      appState.search = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById("top-search-input").addEventListener("input", e => {
+      appState.search = e.target.value;
+      document.getElementById("catalog-search-input").value = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById("category-select").addEventListener("change", e => {
+      appState.category = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById("sort-select").addEventListener("change", e => {
+      appState.sort = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById("price-range").addEventListener("input", e => {
+      appState.maxPrice = Number(e.target.value);
+      document.getElementById("price-range-label").textContent = formatUZS(appState.maxPrice);
+      renderCatalog();
+    });
+    document.getElementById("sale-only-checkbox").addEventListener("change", e => {
+      appState.saleOnly = e.target.checked;
+      renderCatalog();
+    });
+
+    document.querySelectorAll("#gender-pills .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => quickFilterGender(btn.dataset.gender));
+    });
+
+    document.querySelectorAll("#size-pills .size-chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sz = Number(btn.dataset.size);
+        if (appState.size === sz) {
+          appState.size = null;
+          btn.classList.remove("active");
+        } else {
+          appState.size = sz;
+          document.querySelectorAll("#size-pills .size-chip-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        }
+        renderCatalog();
+      });
+    });
+
+    /* ========================================================================
+       6. SHOPPING CART & FAVORITES (LOCALSTORAGE + ANIMATION)
+       ======================================================================== */
+    function refreshCounters(animateCart = false) {
+      const totalItems = appState.cart.reduce((acc, item) => acc + item.qty, 0);
+      const cartBadge = document.getElementById("cart-badge");
+      cartBadge.textContent = totalItems;
+      document.getElementById("fav-badge").textContent = appState.favorites.length;
+
+      if (animateCart) {
+        cartBadge.classList.remove("bump");
+        void cartBadge.offsetWidth;
+        cartBadge.classList.add("bump");
+      }
+    }
+
+    function addToCart(id, qty = 1, size = null, color = null) {
+      const prod = SNEAKERS.find(s => s.id === id);
+      if (!prod) return;
+
+      const chosenSize = size || prod.sizes[0];
+      const chosenColor = color || prod.colorName;
+      const existing = appState.cart.find(c => c.id === id && c.size === chosenSize && c.color === chosenColor);
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        appState.cart.push({ id, qty, size: chosenSize, color: chosenColor });
+      }
+
+      persistState();
+      refreshCounters(true);
+      renderCart();
+      showToast(`${prod.name} (EU ${chosenSize}) savatchaga qo‘shildi!`);
+    }
+
+    function updateCartQty(idx, delta) {
+      appState.cart[idx].qty += delta;
+      if (appState.cart[idx].qty <= 0) {
+        appState.cart.splice(idx, 1);
+      }
+      persistState();
+      refreshCounters(false);
+      renderCart();
+    }
+
+    function removeCartItem(idx) {
+      appState.cart.splice(idx, 1);
+      persistState();
+      refreshCounters(false);
+      renderCart();
+    }
+
+    function renderCart() {
+      const body = document.getElementById("cart-body");
+      const totalEl = document.getElementById("cart-total-uzs");
+      const shipBar = document.getElementById("free-ship-bar");
+
+      if (appState.cart.length === 0) {
+        body.innerHTML = `<p style="text-align:center; color: var(--text-secondary); padding: 48px 0;">Savatchangiz bo‘sh.</p>`;
+        totalEl.textContent = "0 UZS";
+        shipBar.textContent = "1 500 000 UZS dan oshsa — BEPUL yetkazib berish!";
+        return;
+      }
+
+      let subtotal = 0;
+      body.innerHTML = appState.cart.map((item, idx) => {
+        const prod = SNEAKERS.find(s => s.id === item.id);
+        if (!prod) return "";
+        subtotal += prod.price * item.qty;
+
+        return `
+          <div class="cart-row">
+            <img src="${prod.image}" alt="${prod.name}" onerror="this.src='${FALLBACK_SVG}'" />
+            <div style="flex: 1;">
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <strong style="font-size: 0.92rem;">${prod.name}</strong>
+                <button onclick="removeCartItem(${idx})" style="color: var(--accent-sale);"><i class="fa-solid fa-trash"></i></button>
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-secondary);">EU ${item.size} • ${item.color}</div>
+              <div style="font-weight: 800; font-size: 0.9rem; margin-top: 4px;">${formatUZS(prod.price * item.qty)}</div>
+              <div class="qty-stepper">
+                <button onclick="updateCartQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatUZS(subtotal);
+      if (subtotal >= 1500000) {
+        shipBar.innerHTML = `<i class="fa-solid fa-check" style="color: var(--accent-success);"></i> Tabriklaymiz! Siz uchun BEPUL yetkazib berish faollashdi.`;
+      } else {
+        shipBar.textContent = `Bepul yetkazishgacha yana ${formatUZS(1500000 - subtotal)} qoldi.`;
+      }
+    }
+
+    function toggleFavorite(id) {
+      const idx = appState.favorites.indexOf(id);
+      const prod = SNEAKERS.find(s => s.id === id);
+      if (idx === -1) {
+        appState.favorites.push(id);
+        showToast(`${prod.name} sevimlilarga qo‘shildi`);
+      } else {
+        appState.favorites.splice(idx, 1);
+      }
+      persistState();
+      refreshCounters(false);
+      renderCatalog();
+      renderTrending();
+      renderFavorites();
+    }
+
+    function renderFavorites() {
+      const body = document.getElementById("wishlist-body");
+      if (appState.favorites.length === 0) {
+        body.innerHTML = `<p style="text-align:center; color: var(--text-secondary); padding: 48px 0;">Sevimli krossovkalar ro‘yxati bo‘sh.</p>`;
+        return;
+      }
+
+      body.innerHTML = appState.favorites.map(id => {
+        const prod = SNEAKERS.find(s => s.id === id);
+        if (!prod) return "";
+        return `
+          <div class="cart-row">
+            <img src="${prod.image}" alt="${prod.name}" onerror="this.src='${FALLBACK_SVG}'" />
+            <div style="flex: 1;">
+              <strong style="font-size: 0.92rem;">${prod.name}</strong>
+              <div style="font-weight: 800; font-size: 0.88rem; margin: 4px 0 8px;">${formatUZS(prod.price)}</div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-card-add" style="padding: 6px 12px; font-size: 0.78rem;" onclick="addToCart(${prod.id})">Add to Cart</button>
+                <button onclick="toggleFavorite(${prod.id})" style="color: var(--accent-sale); padding: 6px 10px;"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ========================================================================
+       7. PRODUCT DETAIL MODAL
+       ======================================================================== */
+    let detailState = { size: 42, color: "", qty: 1 };
+
+    function openProductModal(id) {
+      const p = SNEAKERS.find(s => s.id === id);
+      if (!p) return;
+
+      detailState.size = p.sizes[0];
+      detailState.color = p.colorName;
+      detailState.qty = 1;
+
+      const altColors = [p.colorName, "Core Black / White", "Cloud White / Volt"];
+
+      document.getElementById("detail-modal-body").innerHTML = `
+        <div class="detail-layout">
+          <div>
+            <img id="modal-main-shoe" src="${p.image}" alt="${p.name}" class="detail-hero-photo" onerror="this.src='${FALLBACK_SVG}'" />
+            <div class="detail-thumb-row">
+              <img src="${p.image}" class="active" style="filter: none;" onclick="switchModalAngle(this, 'none')" />
+              <img src="${p.image}" style="filter: contrast(1.18) saturate(1.2);" onclick="switchModalAngle(this, 'contrast(1.18) saturate(1.2)')" />
+              <img src="${p.image}" style="filter: grayscale(0.85) contrast(1.15);" onclick="switchModalAngle(this, 'grayscale(0.85) contrast(1.15)')" />
+            </div>
+          </div>
+
+          <div>
+            <span class="sneaker-cat">${p.category} • ${p.gender}</span>
+            <h2 style="font-family: var(--font-display); font-size: 1.65rem; margin: 6px 0 12px;">${p.name}</h2>
+            <div style="font-size: 1.35rem; font-weight: 800; margin-bottom: 14px;">
+              ${formatUZS(p.price)}
+              ${p.oldPrice ? `<span style="font-size: 0.95rem; color: var(--text-muted); text-decoration: line-through; margin-left: 8px;">${formatUZS(p.oldPrice)}</span>` : ""}
+            </div>
+
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px;">${p.desc}</p>
+
+            <div>
+              <strong style="font-size: 0.8rem; text-transform: uppercase;">O‘lcham tanlang (EU):</strong>
+              <div class="detail-sizes-grid">
+                ${p.sizes.map((sz, i) => `
+                  <button class="d-size-btn ${i === 0 ? "active" : ""}" onclick="pickDetailSize(this, ${sz})">${sz}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="margin-bottom: 18px;">
+              <strong style="font-size: 0.8rem; text-transform: uppercase;">Rang varianti:</strong>
+              <div class="detail-sizes-grid">
+                ${altColors.map((col, i) => `
+                  <button class="d-size-btn ${i === 0 ? "active" : ""}" onclick="pickDetailColor(this, '${col}')">${col}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+              <strong style="font-size: 0.8rem; text-transform: uppercase;">Soni:</strong>
+              <div class="qty-stepper" style="margin-top: 0;">
+                <button onclick="stepDetailQty(-1)">-</button>
+                <span id="d-qty-num">1</span>
+                <button onclick="stepDetailQty(1)">+</button>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <button class="btn-primary-solid" onclick="addToCart(${p.id}, detailState.qty, detailState.size, detailState.color)">
+                <i class="fa-solid fa-bag-shopping"></i> Savatchaga
+              </button>
+              <button class="btn-primary-solid" style="background: var(--accent-volt); color: #000;" onclick="addToCart(${p.id}, detailState.qty, detailState.size, detailState.color); openCheckout();">
+                Buyurtma berish
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal("detail-modal");
+    }
+
+    function switchModalAngle(el, filterCss) {
+      const main = document.getElementById("modal-main-shoe");
+      main.style.filter = filterCss;
+      document.querySelectorAll(".detail-thumb-row img").forEach(img => img.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function pickDetailSize(btn, sz) {
+      detailState.size = sz;
+      btn.parentElement.querySelectorAll(".d-size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function pickDetailColor(btn, col) {
+      detailState.color = col;
+      btn.parentElement.querySelectorAll(".d-size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function stepDetailQty(delta) {
+      detailState.qty = Math.max(1, detailState.qty + delta);
+      document.getElementById("d-qty-num").textContent = detailState.qty;
+    }
+
+    /* ========================================================================
+       8. CHECKOUT & TELEGRAM ORDER INTEGRATION
+       ======================================================================== */
+    function openCheckout() {
+      if (appState.cart.length === 0) {
+        showToast("Avval savatchaga mahsulot qo‘shing!");
+        return;
+      }
+      document.getElementById("checkout-form-area").style.display = "block";
+      document.getElementById("checkout-done-area").style.display = "none";
+
+      let total = 0;
+      const lines = appState.cart.map(item => {
+        const p = SNEAKERS.find(s => s.id === item.id);
+        total += p.price * item.qty;
+        return `<div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:4px;">
+          <span>${p.name} (EU ${item.size}) × ${item.qty}</span>
+          <strong>${formatUZS(p.price * item.qty)}</strong>
+        </div>`;
+      }).join("");
+
+      document.getElementById("checkout-summary-box").innerHTML = lines + `
+        <div style="border-top:1px solid var(--border-color); margin-top:8px; padding-top:8px; display:flex; justify-content:space-between; font-weight:800;">
+          <span>JAMI:</span><span>${formatUZS(total)}</span>
+        </div>
+      `;
+
+      openModal("checkout-modal");
+    }
+
+    document.getElementById("order-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("ord-name").value.trim();
+      const phone = document.getElementById("ord-phone").value.trim();
+      const address = document.getElementById("ord-address").value.trim();
+      if (!name || !phone || !address) return;
+
+      const orderCode = "ADS-" + Math.floor(10000 + Math.random() * 90000);
+      document.getElementById("checkout-done-msg").innerHTML = `
+        Rahmat, <strong>${name}</strong>! Sizning <strong>#${orderCode}</strong> raqamli buyurtmangiz qabul qilindi. Menejerimiz <strong>${phone}</strong> raqamiga qo‘ng‘iroq qiladi.
+      `;
+
+      appState.cart = [];
+      persistState();
+      refreshCounters(false);
+      renderCart();
+
+      document.getElementById("checkout-form-area").style.display = "none";
+      document.getElementById("checkout-done-area").style.display = "block";
+      this.reset();
+    });
+
+    function orderViaTelegram() {
+      const name = document.getElementById("ord-name").value.trim() || "Mijoz";
+      const phone = document.getElementById("ord-phone").value.trim() || "Ko‘rsatilmagan";
+      let total = 0;
+      const itemsText = appState.cart.map(item => {
+        const p = SNEAKERS.find(s => s.id === item.id);
+        total += p.price * item.qty;
+        return `- ${p.name} (EU ${item.size}) x${item.qty} = ${formatUZS(p.price * item.qty)}`;
+      }).join("\n");
+
+      const message = encodeURIComponent(
+        `Salom! ADIDAS SNEAKER STORE saytidan buyurtma:\n\n` +
+        `Mijoz: ${name}\nTel: ${phone}\n\nBuyurtmalar:\n${itemsText}\n\nJami: ${formatUZS(total)}`
+      );
+      window.open(`https://t.me/adidassneakerstore_uz?text=${message}`, "_blank");
+    }
+
+    function openPolicyModal(type) {
+      const content = {
+        delivery: `<h3>Yetkazib Berish Shartlari</h3><p style="margin-top:12px; color:var(--text-secondary);">Toshkent shahri bo‘ylab 3 soat ichida kuryer orqali yetkaziladi. 1 500 000 UZS dan yuqori buyurtmalarga yetkazish mutlaqo BEPUL.</p>`,
+        returns: `<h3>Qaytarish va Almashtirish</h3><p style="margin-top:12px; color:var(--text-secondary);">Kiyilmagan va asl qutisi saqlangan oyoq kiyimlarni 14 kun ichida boshqa o‘lchamga almashtirish yoki qaytarish mumkin.</p>`,
+        sizing: `<h3>O‘lchamlar Jadvali (EU / CM)</h3><p style="margin-top:12px; color:var(--text-secondary);">EU 38 = 24.0 sm | EU 39 = 24.5 sm | EU 40 = 25.0 sm | EU 41 = 26.0 sm | EU 42 = 26.5 sm | EU 43 = 27.5 sm | EU 44 = 28.0 sm.</p>`
+      };
+      document.getElementById("policy-modal-body").innerHTML = content[type] || "";
+      openModal("policy-modal");
+    }
+
+    /* ========================================================================
+       9. UI UTILITIES: DRAWERS, MODALS, THEME, LANGUAGE, PARALLAX, TOASTS
+       ======================================================================== */
+    function openDrawer(id) {
+      closeAll();
+      document.getElementById("overlay-bg").classList.add("open");
+      document.getElementById(id).classList.add("open");
+      if (id === "cart-drawer") renderCart();
+      if (id === "wishlist-drawer") renderFavorites();
+    }
+
+    function openModal(id) {
+      closeAll();
+      document.getElementById("overlay-bg").classList.add("open");
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeAll() {
+      document.getElementById("overlay-bg").classList.remove("open");
+      document.querySelectorAll(".side-drawer, .center-modal").forEach(el => el.classList.remove("open"));
+    }
+
+    function toggleSearchPanel() {
+      const bar = document.getElementById("nav-search-bar");
+      bar.classList.toggle("open");
+      if (bar.classList.contains("open")) document.getElementById("top-search-input").focus();
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === "light" ? "dark" : "light";
+      applyTheme();
+      persistState();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", appState.theme);
+      document.getElementById("theme-icon").className = appState.theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      document.getElementById("btn-lang-uz").classList.toggle("active", lang === "uz");
+      document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      persistState();
+      renderCatalog();
+      renderTrending();
+    }
+
+    function showToast(text) {
+      const box = document.getElementById("toast-box");
+      const msg = document.createElement("div");
+      msg.className = "toast-msg";
+      msg.textContent = text;
+      box.appendChild(msg);
+      setTimeout(() => msg.remove(), 3000);
+    }
+
+    // Parallax & Back-to-top on scroll
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const heroBg = document.getElementById("hero-parallax");
+      if (heroBg && scrollY < 900) {
+        heroBg.style.transform = `translateY(${scrollY * 0.25}px)`;
+      }
+      document.getElementById("back-top-btn").classList.toggle("visible", scrollY > 400);
+    });
+
+    // Scroll Reveal Observer
+    function initReveal() {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    }
+
+    /* ========================================================================
+       10. INITIALIZE STOREFRONT ON LOAD
+       ======================================================================== */
+    window.addEventListener("load", () => {
+      applyTheme();
+      setLanguage(appState.lang);
+      refreshCounters(false);
+      renderTrending();
+      renderCatalog();
+      initReveal();
+
+      setTimeout(() => {
+        document.getElementById("loader").classList.add("hidden");
+      }, 550);
+    });
+  </script>
+</body>
+</html>
